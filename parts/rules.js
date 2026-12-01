@@ -5,9 +5,9 @@
 // Only non-deprecated core rules are kept here (ESLint v8).
 //
 // Removed on purpose:
-// - stylistic rules (indent, quotes, semi, spacing, ...) — handled by Prettier
-// - Node.js/CommonJS rules — moved out of core to `eslint-plugin-n`
-// - JSDoc rules (valid-jsdoc, require-jsdoc) — moved out of core to
+// - stylistic rules (indent, quotes, semi, spacing, ...) - handled by Prettier
+// - Node.js/CommonJS rules - moved out of core to `eslint-plugin-n`
+// - JSDoc rules (valid-jsdoc, require-jsdoc) - moved out of core to
 //   `eslint-plugin-jsdoc`
 //
 // Renamed to their successors:
