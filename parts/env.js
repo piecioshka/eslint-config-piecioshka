@@ -11,8 +11,9 @@ module.exports = {
   commonjs: false,
   // Globals common to both Node and Browser.
   'shared-node-browser': false,
-  // enable all ECMAScript 6 features except for modules.
-  es6: false,
+  // ES2021 globals (`Promise`, `Map`, `Set`, `WeakRef`...). The syntax level
+  // is set by `parserOptions.ecmaVersion`.
+  es2021: true,
   // web workers global variables.
   worker: false,
   // defines `require()` and `define()` as global variables as per the amd spec.
