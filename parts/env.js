@@ -21,7 +21,8 @@ module.exports = {
   // adds all of the Mocha testing global variables.
   mocha: false,
   // adds all of the Jasmine testing global variables for version 1.3 and 2.0.
-  jasmine: true,
+  // Enabled only for test files, see `overrides` in `index.js`.
+  jasmine: false,
   // Jest global variables.
   jest: false,
   // PhantomJS global variables.

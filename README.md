@@ -37,7 +37,7 @@ npm install -D @babel/eslint-parser
 npm install -D typescript eslint-config-piecioshka
 ```
 
-The parser and plugin (`@typescript-eslint/*`) ship as dependencies of this config, so there is nothing else to install.
+The parser and plugin (`@typescript-eslint/*`) ship as dependencies of this config, so there is nothing else to install. They support TypeScript `>=4.8.4 <6.1.0`, so TypeScript 7 is not supported yet.
 
 2. Extend both configs in `.eslintrc.json` (base first, TypeScript second):
 
@@ -56,7 +56,7 @@ Out of the box:
 - `*.cjs` and `.eslintrc.js` are parsed as CommonJS, with Node.js globals (`require`, `module`, `__dirname`...);
 - `*.config.js` and `*.config.mjs` get Node.js globals, but stay ES modules, so both `export default` and `module.exports` work there.
 
-In a CommonJS project (no `"type": "module"` in `package.json`), switch the rest of the `.js` files to CommonJS yourself:
+In a CommonJS project (no `"type": "module"` in `package.json`), switch the rest of the `.js` files to CommonJS yourself. Keep `*.config.js` out of that override (`excludedFiles`), otherwise `export default` in `vite.config.js` becomes a parsing error:
 
 ```json
 {
@@ -64,6 +64,7 @@ In a CommonJS project (no `"type": "module"` in `package.json`), switch the rest
   "overrides": [
     {
       "files": ["*.js"],
+      "excludedFiles": ["*.config.js"],
       "parserOptions": { "sourceType": "commonjs" },
       "env": { "node": true, "commonjs": true }
     }
@@ -71,9 +72,64 @@ In a CommonJS project (no `"type": "module"` in `package.json`), switch the rest
 }
 ```
 
+With this override `src/*.js` can use `require` and `module.exports`, while `*.config.js` keeps the built-in behavior (ES module with Node.js globals, so both `export default` and `module.exports` work). Another option is to give ES module files in a CommonJS project the `.mjs` extension.
+
+## Test files
+
+Jasmine globals (`describe`, `it`, `expect`...) are enabled only in test files:
+
+- `*.spec.*` and `*.test.*`;
+- everything inside `test/`, `tests/`, `spec/` and `__tests__/` directories (at any depth).
+
+In other files `describe` or `it` is reported by `no-undef`. If your tests live somewhere else (e.g. `e2e/` or `*.cy.js`), enable the globals yourself:
+
+```json
+{
+  "extends": "piecioshka",
+  "overrides": [
+    {
+      "files": ["e2e/**", "*.cy.js"],
+      "env": { "jasmine": true }
+    }
+  ]
+}
+```
+
+Use `"env": { "mocha": true }` or `"env": { "jest": true }` there if you run a different test runner.
+
 ## Compatibility
 
-Requires `ESLint v8` (legacy `.eslintrc` format). ESLint v9+ flat config is not supported yet.
+Supports `ESLint v8.57+`, `v9` and `v10`. The config is written in the legacy `.eslintrc` format:
+
+- ESLint v8 reads it directly (`extends`);
+- ESLint v9 and v10 (flat config) read it through `FlatCompat` from `@eslint/eslintrc`.
+
+### ESLint v9 / v10 (flat config)
+
+1. Install:
+
+```bash
+npm install -D eslint @eslint/eslintrc eslint-config-piecioshka
+```
+
+2. Create `eslint.config.js` (ES module):
+
+```js
+import { FlatCompat } from '@eslint/eslintrc';
+
+const compat = new FlatCompat({ baseDirectory: import.meta.dirname });
+
+export default [
+  ...compat.extends('piecioshka'),
+  // Optional, for TypeScript (requires `typescript`):
+  ...compat.extends('piecioshka/typescript').map((config) => ({
+    ...config,
+    files: ['**/*.ts'],
+  })),
+];
+```
+
+In a CommonJS project name it `eslint.config.cjs` and use `require('@eslint/eslintrc')`, `__dirname` and `module.exports`.
 
 ## Usage
 
@@ -83,7 +139,7 @@ Installation:
 npm install -D eslint eslint-config-piecioshka
 ```
 
-Add some ESLint config to your `package.json`:
+With ESLint v8, add some ESLint config to your `package.json`:
 
 ```json
 {
@@ -91,7 +147,7 @@ Add some ESLint config to your `package.json`:
     "lint": "eslint ."
   },
   "devDependencies": {
-    "eslint": "^8",
+    "eslint": "^8.57.0",
     "eslint-config-piecioshka": "latest"
   },
   "eslintConfig": {

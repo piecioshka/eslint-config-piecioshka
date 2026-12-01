@@ -21,6 +21,9 @@ module.exports = {
     'no-magic-numbers': 'off',
   },
 
+  // Same file overrides as the published config (Jasmine globals in tests).
+  overrides: require('./index').overrides,
+
   // List of global variables.
   globals: {},
 };

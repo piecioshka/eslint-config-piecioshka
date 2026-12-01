@@ -19,5 +19,18 @@ module.exports = {
       parserOptions: { sourceType: 'commonjs' },
       env: { node: true, commonjs: true },
     },
+    {
+      // Jasmine globals (`describe`, `it`, `expect`...) only in test files,
+      // so a stray `describe` in production code is reported by `no-undef`.
+      files: [
+        '*.spec.*',
+        '*.test.*',
+        '**/test/**',
+        '**/tests/**',
+        '**/spec/**',
+        '**/__tests__/**',
+      ],
+      env: { jasmine: true },
+    },
   ],
 };
