@@ -422,8 +422,9 @@ module.exports = {
       includeExports: false,
     },
   ],
-  // disallow `new` operators with the `Symbol` object
-  'no-new-symbol': ['error'],
+  // disallow `new` operators with global non-constructor functions
+  // (`Symbol`, `BigInt`); replaces the deprecated `no-new-symbol`
+  'no-new-native-nonconstructor': ['error'],
   // disallow specified modules when loaded by `import`
   'no-restricted-imports': ['off'],
   // disallow `this` / `super` before calling `super()` in constructors

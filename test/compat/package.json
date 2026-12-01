@@ -1,0 +1,10 @@
+{
+  "name": "eslint-config-piecioshka-compat",
+  "private": true,
+  "description": "Runs the package config on ESLint v9 and v10 through FlatCompat.",
+  "devDependencies": {
+    "@eslint/eslintrc": "^3.3.7",
+    "eslint-v10": "npm:eslint@^10.16.0",
+    "eslint-v9": "npm:eslint@^9.39.5"
+  }
+}

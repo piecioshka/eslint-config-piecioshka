@@ -5,15 +5,13 @@ name: Testing
 
 on:
   push:
-    branches: ['main']
   pull_request:
-    branches: ['main']
 
 permissions:
   contents: read
 
 concurrency:
-  group: testing-${{ github.ref }}
+  group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
@@ -40,6 +38,8 @@ jobs:
       - run: npm run format:check --if-present
       - run: npm run lint --if-present
       - run: npm test
+      # ESLint v9 and v10 (flat config) through FlatCompat, see test/compat/.
+      - run: npm run test:compat
       - run: npm run e2e --if-present
         env:
           CI: true

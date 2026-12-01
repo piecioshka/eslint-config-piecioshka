@@ -13,6 +13,7 @@
   },
   "scripts": {
     "test": "jasmine test/specs/**.js",
+    "test:compat": "npm ci --prefix test/compat --no-audit --no-fund && node --test test/compat/flat-compat.test.js",
     "lint": "eslint .",
     "format": "prettier --write .",
     "format:check": "prettier --check ."
@@ -28,13 +29,7 @@
     "typescript": "^5.9.3"
   },
   "peerDependencies": {
-    "eslint": "^8.57.0 || ^9.0.0 || ^10.0.0",
-    "typescript": ">=4.8.4 <6.1.0"
-  },
-  "peerDependenciesMeta": {
-    "typescript": {
-      "optional": true
-    }
+    "eslint": "^8.57.0 || ^9.0.0 || ^10.0.0"
   },
   "repository": {
     "type": "git",

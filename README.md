@@ -37,7 +37,7 @@ npm install -D @babel/eslint-parser
 npm install -D typescript eslint-config-piecioshka
 ```
 
-The parser and plugin (`@typescript-eslint/*`) ship as dependencies of this config, so there is nothing else to install. They support TypeScript `>=4.8.4 <6.1.0`, so TypeScript 7 is not supported yet.
+The parser and plugin (`@typescript-eslint/*`) ship as dependencies of this config, so there is nothing else to install. They support TypeScript `>=4.8.4 <6.1.0`.
 
 2. Extend both configs in `.eslintrc.json` (base first, TypeScript second):
 
@@ -46,6 +46,16 @@ The parser and plugin (`@typescript-eslint/*`) ship as dependencies of this conf
   "extends": ["piecioshka", "piecioshka/typescript"]
 }
 ```
+
+### TypeScript 7
+
+TypeScript 7 is not supported by `@typescript-eslint` 8 yet (no stable or canary release accepts `typescript@7`), so the `piecioshka/typescript` config needs TypeScript `<6.1.0` until it is supported upstream:
+
+```bash
+npm install -D typescript@6.0 eslint-config-piecioshka
+```
+
+The base config (`piecioshka`) does not depend on the TypeScript version, so it installs and works in a project with TypeScript 7 as well (npm keeps a private copy of TypeScript 6 for `@typescript-eslint/*`). `piecioshka/typescript` fails there when ESLint loads the `@typescript-eslint` parser or plugin.
 
 ## CommonJS
 
@@ -103,6 +113,8 @@ Supports `ESLint v8.57+`, `v9` and `v10`. The config is written in the legacy `.
 
 - ESLint v8 reads it directly (`extends`);
 - ESLint v9 and v10 (flat config) read it through `FlatCompat` from `@eslint/eslintrc`.
+
+CI lints the test fixtures on all three versions (`npm test` on v8, `npm run test:compat` on v9 and v10).
 
 ### ESLint v9 / v10 (flat config)
 
