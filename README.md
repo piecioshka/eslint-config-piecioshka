@@ -21,7 +21,7 @@
 npm install -D @babel/eslint-parser
 ```
 
-2. Set parser in `.eslintrc.js`:
+2. Set parser in `.eslintrc.json`:
 
 ```json
 {
@@ -39,11 +39,35 @@ npm install -D typescript eslint-config-piecioshka
 
 The parser and plugin (`@typescript-eslint/*`) ship as dependencies of this config, so there is nothing else to install.
 
-2. Extend both configs in `.eslintrc.js` (base first, TypeScript second):
+2. Extend both configs in `.eslintrc.json` (base first, TypeScript second):
 
 ```json
 {
   "extends": ["piecioshka", "piecioshka/typescript"]
+}
+```
+
+## CommonJS
+
+The config parses `.js` files as ES modules (`sourceType: "module"`). ESLint v8 does not read the `"type"` field from `package.json`, so it does not know that a project uses CommonJS.
+
+Out of the box:
+
+- `*.cjs` and `.eslintrc.js` are parsed as CommonJS, with Node.js globals (`require`, `module`, `__dirname`...);
+- `*.config.js` and `*.config.mjs` get Node.js globals, but stay ES modules, so both `export default` and `module.exports` work there.
+
+In a CommonJS project (no `"type": "module"` in `package.json`), switch the rest of the `.js` files to CommonJS yourself:
+
+```json
+{
+  "extends": "piecioshka",
+  "overrides": [
+    {
+      "files": ["*.js"],
+      "parserOptions": { "sourceType": "commonjs" },
+      "env": { "node": true, "commonjs": true }
+    }
+  ]
 }
 ```
 
