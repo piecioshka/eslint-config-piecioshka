@@ -16,7 +16,8 @@
     "test:compat": "npm ci --prefix test/compat --no-audit --no-fund && node --test test/compat/flat-compat.test.js",
     "lint": "eslint .",
     "format": "prettier --write .",
-    "format:check": "prettier --check ."
+    "format:check": "prettier --check .",
+    "test:packed": "node --test test/packed/packed.test.js"
   },
   "dependencies": {
     "@typescript-eslint/eslint-plugin": "^8.62.0",

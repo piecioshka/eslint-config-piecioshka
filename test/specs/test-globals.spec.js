@@ -40,4 +40,25 @@ describe('Jasmine globals', () => {
       expect(await lintUndefined(file)).toEqual([]);
     });
   });
+
+  async function magicNumbersSeverity(file) {
+    const eslint = new ESLint({
+      cwd: PROJECT,
+      useEslintrc: false,
+      overrideConfigFile: BASE_CONFIG,
+    });
+    const config = await eslint.calculateConfigForFile(
+      path.join(PROJECT, file),
+    );
+    return config.rules['no-magic-numbers'][0];
+  }
+
+  it('should not report magic numbers in test files', async () => {
+    expect(await magicNumbersSeverity('test/a.spec.js')).toBe('off');
+    expect(await magicNumbersSeverity('src/a.test.js')).toBe('off');
+  });
+
+  it('should still report magic numbers in production code', async () => {
+    expect(await magicNumbersSeverity('src/a.js')).toBe('warn');
+  });
 });

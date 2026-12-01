@@ -10,6 +10,13 @@
 //
 // Docs: https://typescript-eslint.io/getting-started/
 
+const {
+  findTypeScriptVersion,
+  assertSupportedTypeScript,
+} = require('./parts/typescript-version');
+
+assertSupportedTypeScript(findTypeScriptVersion(process.cwd()));
+
 module.exports = {
   // https://typescript-eslint.io/packages/parser/
   parser: '@typescript-eslint/parser',

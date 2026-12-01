@@ -17,7 +17,7 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
 
     strategy:
       matrix:
@@ -40,6 +40,8 @@ jobs:
       - run: npm test
       # ESLint v9 and v10 (flat config) through FlatCompat, see test/compat/.
       - run: npm run test:compat
+      # The packed tarball in fresh projects (ESLint 8/9/10, TypeScript 6.0/7).
+      - run: npm run test:packed
       - run: npm run e2e --if-present
         env:
           CI: true

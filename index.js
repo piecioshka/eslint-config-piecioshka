@@ -31,6 +31,11 @@ module.exports = {
         '**/__tests__/**',
       ],
       env: { jasmine: true },
+      rules: {
+        // Literal numbers are expected values in assertions
+        // (`expect(add(1, 2)).toBe(3)`), not magic numbers.
+        'no-magic-numbers': 'off',
+      },
     },
   ],
 };

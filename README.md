@@ -49,13 +49,24 @@ The parser and plugin (`@typescript-eslint/*`) ship as dependencies of this conf
 
 ### TypeScript 7
 
-TypeScript 7 is not supported by `@typescript-eslint` 8 yet (no stable or canary release accepts `typescript@7`), so the `piecioshka/typescript` config needs TypeScript `<6.1.0` until it is supported upstream:
+TypeScript 7.0 has no JavaScript API, so `@typescript-eslint` 8 cannot use it (no stable or canary release accepts `typescript@7`). In a project with TypeScript 7 `piecioshka/typescript` stops ESLint (8, 9 and 10) with this error:
 
-```bash
-npm install -D typescript@6.0 eslint-config-piecioshka
+```text
+eslint-config-piecioshka/typescript: TypeScript 7.0.2 is not supported by @typescript-eslint (it needs typescript >=4.8.4 <6.1.0, TypeScript 7.0 has no JavaScript API).
 ```
 
-The base config (`piecioshka`) does not depend on the TypeScript version, so it installs and works in a project with TypeScript 7 as well (npm keeps a private copy of TypeScript 6 for `@typescript-eslint/*`). `piecioshka/typescript` fails there when ESLint loads the `@typescript-eslint` parser or plugin.
+Without this check ESLint would print a misleading `ESLint couldn't find the plugin "@typescript-eslint/eslint-plugin"`: npm nests `@typescript-eslint/*` (with a private copy of TypeScript 6) under this package, out of ESLint's reach, and installing the plugin as ESLint suggests ends with `ERESOLVE`.
+
+Keep TypeScript 7 for `tsc` and give `@typescript-eslint` the TypeScript 6 API through npm aliases, as described in [Running side-by-side with TypeScript 6.0](https://devblogs.microsoft.com/typescript/announcing-typescript-7-0/#running-side-by-side-with-typescript-6.0). Reinstall this config together with them, otherwise npm leaves `@typescript-eslint/*` nested:
+
+```bash
+npm uninstall eslint-config-piecioshka typescript
+npm install -D eslint-config-piecioshka typescript@npm:@typescript/typescript6 @typescript/native@npm:typescript@^7.0.2
+```
+
+`npx tsc` still runs TypeScript 7. If you do not need TypeScript 7, `npm install -D typescript@6.0 eslint-config-piecioshka` (after the same `npm uninstall`) works too.
+
+The base config (`piecioshka`) does not depend on the TypeScript version, so it works in a project with TypeScript 7 as well.
 
 ## CommonJS
 
@@ -114,7 +125,7 @@ Supports `ESLint v8.57+`, `v9` and `v10`. The config is written in the legacy `.
 - ESLint v8 reads it directly (`extends`);
 - ESLint v9 and v10 (flat config) read it through `FlatCompat` from `@eslint/eslintrc`.
 
-CI lints the test fixtures on all three versions (`npm test` on v8, `npm run test:compat` on v9 and v10).
+CI lints the test fixtures on all three versions (`npm test` on v8, `npm run test:compat` on v9 and v10). `npm run test:packed` installs the packed tarball in fresh projects with ESLint 8, 9 and 10 and TypeScript 6.0 and 7, and lints a JS and a TS file with the configs from this README.
 
 ### ESLint v9 / v10 (flat config)
 
